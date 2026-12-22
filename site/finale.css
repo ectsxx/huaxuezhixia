@@ -1,0 +1,64 @@
+.duel.eclipse{--signal:#fcef83;--shadow:#030409;line-height:1.3;text-shadow:0 2px var(--shadow)}
+.eclipse :is(.f-life,.f-name,.f-meter,.f-status,.f-choice,.f-caption){position:absolute}
+.f-life,.f-name{top:var(--top);font:700 1.06em/1.25 Consolas,monospace;letter-spacing:.025em}
+.f-life{left:calc(var(--left) + 1.1vw);white-space:nowrap}
+.f-life b{color:#ffe579}
+.f-life span{font-size:.72em;margin-left:.32em}
+.f-life div{background:#a72329;height:.56em;margin-top:.28em}
+.f-life i{display:block;background:#ffe434;height:100%;transition:width .12s steps(5)}
+.critical .f-life strong{color:#ff756c}
+.f-name{right:calc(var(--right) + clamp(55px,5.4vw,100px));text-align:right}
+.f-name b{font-size:1.15em}
+.f-name span{display:block;font-size:.78em;color:var(--signal);letter-spacing:.08em}
+.f-meter{display:flex;right:calc(var(--right) + clamp(55px,5.4vw,100px));top:calc(var(--top) + 2.95em);gap:.32em}
+.f-meter i{width:.96em;height:.39em;outline:1px solid var(--tint);background:#060309}
+.f-meter .now{background:var(--tint);opacity:.55}
+.f-meter .lit{background:var(--tint);box-shadow:0 0 .46em var(--tint)}
+.f-status,.f-choice,.f-caption{left:50%;transform:translateX(-50%);text-align:center}
+.f-status{top:calc(var(--field-end) + 2.3dvh);width:85%;display:flex;align-items:center;justify-content:center;gap:1.25em;font-size:.9em;line-height:1.55}
+.f-status b{color:var(--signal);white-space:nowrap}
+.f-status span{font-size:.94em;text-wrap:balance}
+.eclipse.incoming .f-status span{color:#ffed65}
+.f-choice:empty,.f-caption:empty,.eclipse[data-state="choice"] .f-status{display:none}
+.f-choice{top:calc(var(--field-y) + 4.5dvh);z-index:2;width:min(79vw,86dvh);pointer-events:auto}
+.f-choice p{margin:0 0 1.3em;padding:1em .85em;border:3px solid var(--chalk);background:#03030a;line-height:1.55;font-size:1.06em;text-wrap:balance}
+.f-choice>div{display:grid;grid-template-columns:repeat(3,1fr);gap:.65em}
+.f-choice button{padding:.65em .3em;background:#060510;border:2px solid #ce82fb;color:#f3dbff;font-size:1.06em}
+.f-choice small{display:block;font-size:.72em;color:#c8c2d9;margin-top:.38em}
+.f-choice button:disabled{opacity:.52}
+.f-choice button.picked,.f-choice button:enabled:hover{border-color:#ffeb45;color:#ffeb45}
+.f-choice button.picked:before{content:'';position:absolute;top:-.48em;left:calc(50% - .5em);width:1em;height:1em;background:transparent url("cast-battle/soul.png") center/contain no-repeat;image-rendering:pixelated}
+.f-caption{top:calc(var(--field-y) + 12dvh);background:#04040bef;color:var(--signal);font-size:1.26em;padding:.42em .9em;letter-spacing:.045em;max-width:95%;text-wrap:balance}
+.eclipse:not(.portrait) .duel-dash{right:calc(var(--right) + 1vw);bottom:9%}
+.mobile .eclipse:not(.portrait) .duel-pad{bottom:6%;--size:clamp(30px,min(6vw,11dvh),65px)}
+.portrait .f-name,.portrait .f-meter{right:calc(var(--right) + 48px)}
+.portrait .f-life,.portrait .f-name{font-size:.94em}
+.portrait .f-meter{top:calc(var(--top) + 2.64em);gap:.26em}
+.portrait .f-meter i{width:.85em}
+.portrait .f-status{width:96%;top:calc(var(--field-end) + 1.6dvh);display:grid;gap:.24em}
+.portrait .f-choice{width:93%;top:calc(var(--field-y) + 3dvh)}
+.portrait .f-choice>div{gap:.45em}
+.portrait .f-choice button{padding:.65em .12em;font-size:.95em}
+.portrait .f-caption{width:max-content;font-size:1em}
+.roster [data-foe="12"]{border-color:#ae8dea;background:linear-gradient(150deg,#070717,#2b153d)}
+.roster [data-foe="13"]{border-color:#e8b747;background:linear-gradient(150deg,#070913,#302214)}
+.roster [data-foe="12"] small{color:#dac0ff}
+.roster [data-foe="13"] small{color:#ffe374}
+.roster [data-foe="14"] small{color:#89edff}
+.roster button span{font-family:Consolas,monospace;letter-spacing:0}
+@media(orientation:landscape) and (max-height:580px){
+ .eclipse .f-status{font-size:max(11px,.89em);top:calc(var(--field-end) + 2.7dvh);gap:.65em}
+ .mobile .eclipse .f-status{width:65%}
+ .f-choice p{margin-bottom:1em;padding:.66em .55em;border-width:2px}
+ .f-choice button{padding:.45em .2em}
+ .f-name,.f-meter{right:calc(var(--right) + 46px)}
+}
+@media(orientation:portrait) and (max-height:700px){
+ .portrait .f-status{font-size:.85em;line-height:1.35;gap:.1em}
+ .mobile .eclipse.portrait .duel-pad{--size:min(12vw,7.1dvh);bottom:1dvh}
+}
+@media(max-width:365px){
+ .portrait .f-life{font-size:.86em}
+ .portrait .f-life span{display:none}
+ .roster button[data-foe="1"] span{font-size:11px}
+}

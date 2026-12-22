@@ -1,0 +1,223 @@
+.codex {
+  --gold: #ffd478;
+  --mint: #79e5dd;
+  --ivory: #fff1d2;
+  --mist: #b6c8df;
+  --line: #33486b;
+  --night: #0b1330;
+  --edge: polygon(0 10px, 10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px));
+  width: min(900px, 94vw);
+  max-height: 92vh;
+  max-height: 92dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  scrollbar-color: #796a4d var(--night);
+  scrollbar-width: thin;
+  color: var(--ivory);
+  background: #d3aa64;
+  padding: 2px;
+  clip-path: var(--edge);
+  font: 16px/1.6 "Microsoft YaHei", "PingFang SC", sans-serif;
+  text-align: left;
+}
+.codex, .codex * { box-sizing: border-box }
+.codex :is(h2,h3,p,dl,dd) { margin: 0 }
+.codex .bk-body {
+  padding: 0 26px;
+  clip-path: var(--edge);
+  background: radial-gradient(ellipse at 2% 16%, #142849, transparent 56%), var(--night);
+  box-shadow: inset 0 0 0 4px var(--night), inset 0 0 0 5px #9d825050;
+}
+.codex button {
+  position: relative;
+  color: inherit;
+  font: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+.codex button:disabled { filter: none; cursor: default }
+.codex button:focus-visible { outline: 2px solid var(--mint); outline-offset: -3px }
+.codex .bk-gem { display: block; width: 18px; height: 18px; flex: none; shape-rendering: crispEdges }
+.codex .bk-head, .codex .bk-foot, .codex .bk-name, .codex .bk-record, .codex .bk-rating {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.codex .bk-head {
+  color: var(--gold);
+  min-height: 64px;
+  border-bottom: 1px solid #ac925766;
+}
+.codex .bk-head h2 { font-size: 23px; letter-spacing: .12em }
+.codex .bk-head > span { margin-left: auto; font-size: 14px; color: var(--mint) }
+.codex .bk-head button { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px }
+.codex .bk-head button svg { width: 17px; height: 17px }
+.codex .bk-list, .codex .bk-options { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 5px; margin: 18px 0 0 }
+.codex .bk-list button, .codex .bk-options button {
+  display: grid;
+  place-content: center;
+  background: #122143;
+  color: var(--mist);
+  height: 66px;
+  line-height: 1.25;
+  font-size: 13px;
+  border: 1px solid var(--line);
+}
+.codex .bk-list b, .codex .bk-options b, .codex .bk-name b { font: bold 22px/1.35 Consolas, monospace; color: var(--ink) }
+.codex .bk-list .bk-gem { position:absolute; width: 10px; height: 10px; top: 4px; right: 4px; color: var(--gold) }
+.codex .bk-list [aria-pressed=true] {
+  border-color: var(--gold);
+  color: var(--ivory);
+  background: #28395b;
+  box-shadow: inset 0 -3px var(--gold);
+}
+.codex .bk-main { display: grid; grid-template-columns: 35% minmax(0, 1fr); align-items: center; gap: 24px; padding: 18px 0 22px }
+.codex .bk-atom {
+  text-align: center;
+  color: var(--mist);
+  background: radial-gradient(circle, #19365485, transparent 70%);
+}
+.codex .bk-model { display: block; width: min(94%, 240px); margin: 0 auto 6px; aspect-ratio: 1 }
+.codex .bk-model svg { width: 100%; height: auto; display: block; overflow: visible }
+.codex .bk-model circle { fill: none; stroke: #537595; stroke-width: 1 }
+.codex .bk-model rect { fill: var(--mint) }
+.codex .bk-model text { font: bold 26px Consolas, monospace; fill: var(--ink) }
+.codex .bk-hot circle { stroke: var(--gold); stroke-width: 1.4 }
+.codex .bk-hot rect { fill: var(--gold); stroke: var(--gold); filter: drop-shadow(0 0 3px #ffd478aa) }
+.codex .bk-layers { display: flex; justify-content: center; gap: 4px }
+.codex .bk-layers button { font: bold 16px Consolas, monospace; width: 39px; height: 38px; border: 1px solid var(--line) }
+.codex .bk-layers [aria-pressed=true] { border-color: var(--gold); color: var(--gold); background: #302939 }
+.codex .bk-caption { margin-top: 7px; font-size: 14px }
+.codex .bk-caption b { color: var(--gold) }
+.codex .bk-details { padding-left: 24px; border-left: 1px solid var(--line) }
+.codex .bk-name { flex-wrap: wrap; line-height: 1.25; gap: 8px }
+.codex .bk-name h3 { font-size: 30px }
+.codex .bk-name b { font-size: 28px }
+.codex .bk-name span { margin-left: auto; font-size: 14px; color: var(--mist) }
+.codex .bk-record { color: var(--mist); font-size: 14px; gap: 9px; margin: 4px 0 10px }
+.codex .bk-record b { margin-left: auto; color: #ffb79b; font-weight: normal }
+.codex .bk-rating { gap: 2px; color: #465775 }
+.codex .bk-rating .bk-lit { color: var(--gold) }
+.codex dt { font-weight: bold; color: var(--mint); font-size: 14px; letter-spacing: .06em; margin: 9px 0 2px }
+.codex dd { color: #f2ecdc; line-height: 1.6; font-size: 16px }
+.codex .bk-foot { justify-content: flex-end; gap: 12px; min-height: 78px; border-top: 1px solid #ac925766 }
+.codex .bk-foot > span { display: flex; align-items: center; gap: 5px; font-size: 14px; color: var(--mist); margin-right: auto }
+.codex .bk-foot .bk-gem { color: var(--gold); width: 13px; height: 13px }
+.codex .bk-foot button {
+  min-height: 44px;
+  padding: 8px 20px;
+  color: var(--gold);
+  border: 1px solid #cca867;
+  font-weight: bold;
+}
+.codex [data-bk=back] { margin-right: auto }
+.codex .bk-foot button:last-child, .codex .bk-foot button[data-bk=missed] {
+  background: var(--gold);
+  box-shadow: inset 0 -3px #ab744b;
+  color: var(--night);
+}
+.codex .bk-foot [data-bk=missed] + button { background: transparent; color: var(--ivory); border-color: var(--line); box-shadow: none }
+.codex .bk-foot [data-bk=back] + span { margin: 0 }
+.codex .bk-foot button:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px }
+.codex .bk-quiz, .codex .bk-end { text-align: center; padding: 38px 0 23px; max-width: 650px; margin: auto }
+.codex .bk-ask { color: var(--mint); font-size: 15px; letter-spacing: .08em }
+.codex :is(.bk-quiz,.bk-end) h3 { font-size: 22px; margin: 10px 0 25px; line-height: 1.6 }
+.codex .bk-options { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px }
+.codex .bk-options button { font-size: 17px; height: 110px; color: var(--ivory) }
+.codex .bk-options small { position: absolute; top: 5px; left: 10px; font-size: 13px; color: var(--mist) }
+.codex .bk-options b { font-size: 33px }
+.codex .bk-options .bk-right { border-color: var(--mint); background: #123942 }
+.codex .bk-options .bk-wrong { border-color: #ff917a; background: #441f35 }
+.codex .bk-response { min-height: 85px; margin-top: 20px; color: var(--mist) }
+.codex .bk-response b { color: var(--mint) }
+.codex .bk-end { padding: 55px 0 }
+.codex .bk-end .bk-gem { margin: auto; width: 42px; height: 42px; color: var(--gold) }
+.codex .bk-end p { color: var(--mint) }
+@media (hover: hover) {
+  .codex :is(.bk-options,.bk-list,.bk-layers) button:not(:disabled):hover { border-color: var(--mint) }
+}
+@media (max-width: 780px) {
+  .codex .bk-body { padding-inline: 16px }
+  .codex .bk-list { gap: 4px; margin-top: 12px }
+  .codex .bk-list button { height: 55px }
+  .codex .bk-list b { font-size: 19px }
+  .codex .bk-list .bk-gem { width: 8px; height: 8px; right: 2px; top: 2px }
+  .codex .bk-main { gap: 15px }
+  .codex .bk-details { padding-left: 15px }
+  .codex dd { font-size: 15px }
+}
+@media (max-width: 650px) {
+  .codex .bk-head { min-height: 50px; gap: 7px }
+  .codex .bk-head h2 { font-size: 19px }
+  .codex .bk-head > span { font-size: 13px }
+  .codex .bk-list { grid-template-columns: repeat(6,minmax(0,1fr)); margin-top: 6px }
+  .codex .bk-list button { height: 48px }
+  .codex .bk-main { display: block; padding: 8px 0 15px }
+  .codex .bk-atom {
+    display: grid;
+    grid-template-columns: 39% minmax(0, 1fr);
+    gap: 7px;
+    align-items: end;
+    background: none;
+  }
+  .codex .bk-model { grid-row: span 2; width: min(100%, 148px); margin: auto }
+  .codex .bk-layers { flex-wrap: wrap; margin: auto auto 0; max-width: 150px }
+  .codex .bk-layers button { height: 34px; width: 36px }
+  .codex .bk-caption { font-size: 13px; align-self: start; margin: 0 }
+  .codex .bk-details { margin-top: 8px; padding: 10px 0 0; border-top: 1px solid var(--line); border-left: none }
+  .codex .bk-name h3, .codex .bk-name b { font-size: 24px }
+  .codex .bk-name span, .codex .bk-record { font-size: 13px }
+  .codex .bk-record { gap: 6px; margin: 2px 0 6px }
+  .codex dt { margin-top: 6px; font-size: 13px }
+  .codex dd { line-height: 1.55 }
+  .codex .bk-foot { gap: 7px; min-height: 65px }
+  .codex .bk-foot button { font-size: 14px; padding-inline: 12px }
+  .codex .bk-foot > span { font-size: 12px }
+  .codex .bk-quiz { padding: 24px 0 8px }
+  .codex :is(.bk-quiz,.bk-end) h3 { font-size: 18px; margin: 12px 0 18px }
+  .codex .bk-options { gap: 6px }
+  .codex .bk-options small { top: 3px; left: 6px }
+  .codex .bk-response { font-size: 15px; min-height: 108px }
+}
+@media (max-width: 370px) {
+  .codex .bk-body { padding-inline: 12px }
+  .codex .bk-foot button { padding-inline: 7px }
+  .codex .bk-head { gap: 5px }
+  .codex .bk-head h2 { font-size: 17px }
+}
+@media (max-height: 780px) {
+  .codex { scroll-padding-block: 62px 78px }
+  .codex .bk-head, .codex .bk-foot {
+    position: sticky;
+    z-index: 1;
+    background: var(--night);
+    box-shadow: 0 0 0 3px var(--night);
+  }
+  .codex .bk-head { top: 0 }
+  .codex .bk-foot { bottom: 0 }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .codex .bk-head { min-height: 44px; gap: 8px }
+  .codex .bk-head h2 { font-size: 19px }
+  .codex .bk-list { margin-top: 6px }
+  .codex .bk-list button { height: 45px }
+  .codex .bk-list b { font-size: 17px }
+  .codex .bk-main { padding: 10px 0 }
+  .codex .bk-model { max-width: 154px }
+  .codex .bk-name h3, .codex .bk-name b { font-size: 22px }
+  .codex .bk-record { margin-bottom: 4px }
+  .codex dt { margin-top: 4px }
+  .codex dd { font-size: 14px; line-height: 1.48 }
+  .codex .bk-quiz { padding: 10px 0 0 }
+  .codex .bk-quiz h3 { font-size: 17px; margin: 4px 0 }
+  .codex .bk-options { margin-top: 8px }
+  .codex .bk-options button { height: 66px; font-size: 14px }
+  .codex .bk-options b { font-size: 24px }
+  .codex .bk-response { font-size: 14px; min-height: 62px; margin-top: 6px }
+  .codex .bk-foot { min-height: 57px }
+  .codex .bk-end { padding: 20px 0 }
+}

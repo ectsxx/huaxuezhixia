@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#090e29">
+<meta name="description" content="为坠落的人类命名，探索遗迹、雪域、瀑布、热域、核心与城堡。面对十二种元素的弹幕，选择出击或宽恕，走向三个不同的结局。">
+<title>化学之下 · 元素回响</title>
+<link rel="icon" href="soul.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="options.css">
+<link rel="stylesheet" href="social.css">
+<link rel="stylesheet" href="journey.css">
+<link rel="stylesheet" href="battle.css">
+<link rel="stylesheet" href="echo.css">
+<link rel="stylesheet" href="expedition.css">
+<link rel="stylesheet" href="finale.css">
+</head>
+<body>
+<main id="stage" data-mode="gate">
+<canvas id="scene" aria-label="地下城四向探索与元素战斗"></canvas>
+<div id="battle" hidden></div>
+<section id="home" class="screen" hidden aria-label="主菜单">
+ <div class="brand">
+  <h1 aria-label="化学之下"><canvas id="logo" width="136" height="44"></canvas></h1>
+  <div class="subtitle"><i></i><b>元素回响</b><i></i></div>
+ </div>
+ <div class="startgroup">
+  <button id="begin" class="gold" data-do="begin" disabled>连接中…</button>
+  <button id="challenge" class="ghost" data-do="challenges">挑战模式</button>
+  <div class="minor">
+   <button data-do="medals"><i data-icon="star"></i>成就 <small id="awardTally">0/3</small></button>
+   <button data-do="book"><i data-icon="book"></i>元素图鉴</button>
+   <button data-do="rank"><i data-icon="rank"></i>排行榜</button>
+   <button data-do="settings"><i data-icon="gear"></i>设置</button>
+  </div>
+ </div>
+</section>
+<nav id="tools" aria-label="快捷工具"></nav>
+<section id="hud" hidden></section>
+<div id="touch" hidden></div>
+<div id="note" role="status" hidden></div>
+<div id="flare" aria-hidden="true"></div>
+<div id="shade"><section id="panel" role="dialog" aria-modal="true" aria-label="地下城手册"><span id="connecting">正在连接…</span></section></div>
+<div id="toast" role="status" hidden></div>
+<noscript>请启用浏览器的 JavaScript 来进入地下世界。</noscript>
+</main>
+<script src="elements.js"></script>
+<script src="sound.js"></script>
+
+<script src="art.js"></script>
+<script src="scenery.js"></script>
+<script src="machines.js"></script>
+<script src="interiors.js"></script>
+<script src="names.js"></script>
+<script src="cast.js"></script>
+<script src="story.js"></script>
+<script src="options.js"></script>
+<script src="book.js"></script>
+<script src="social.js"></script>
+<script src="world.js"></script>
+<script src="volley.js"></script>
+<script src="shatter.js"></script>
+<script src="judgment.js"></script>
+<script src="blaster.js"></script>
+<script src="battle.js"></script>
+<script src="finale-art.js"></script>
+<script src="finale.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
