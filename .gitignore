@@ -15,10 +15,3 @@ test-results/
 qa/
 recordings/
 参赛材料/
-site/atlas/*.png
-site/audio/*.mp3
-site/cast-battle/*.png
-site/cast-map/*.png
-site/faces/*.png
-site/finale-art/*.png
-site/soul.svg
